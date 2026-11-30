@@ -27,6 +27,7 @@ import Ajax from 'core/ajax';
 import Notification from 'core/notification';
 import Templates from 'core/templates';
 import {getString} from 'core/str';
+import {ensure as ensureAiPolicy} from 'mod_playervideo/ai_policy';
 import {escapeHtml} from 'mod_playervideo/escape';
 
 /** @var {number} The instance id this grading queue belongs to. */
@@ -112,6 +113,9 @@ const renderCard = async(response) => {
     renderAiBlock(card, response.aifeedback, aisuggestionlabel);
 
     card.querySelector('[data-action="generate"]').addEventListener('click', async(event) => {
+        if (!await ensureAiPolicy()) {
+            return;
+        }
         const button = event.target;
         button.disabled = true;
         try {
@@ -198,6 +202,9 @@ const renderGenerateAllButton = async(pending) => {
     button.textContent = label;
 
     button.addEventListener('click', async() => {
+        if (!await ensureAiPolicy()) {
+            return;
+        }
         button.disabled = true;
         button.textContent = workinglabel;
 

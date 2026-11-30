@@ -70,6 +70,10 @@ class ai_service {
         context $context,
         bool $jsonmode = true
     ): array {
+        global $USER;
+
+        ai_policy::require_agreed((int) $USER->id);
+
         $lasterror = ['success' => false, 'message' => '', 'data' => '', 'provider' => ''];
 
         if (class_exists(\local_aihub\ai::class)) {

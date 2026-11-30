@@ -95,6 +95,7 @@ $string['engagementmostwatched'] = 'Most watched: {$a}';
 $string['engagementreportheader'] = 'Class engagement timeline';
 $string['error_aigenerate'] = 'The AI could not generate a question right now. Try again in a moment.';
 $string['error_aiinvalidresponse'] = 'The AI returned an unexpected response. Try again.';
+$string['error_aipolicy'] = 'You have not accepted this site\'s AI usage policy yet. Reload the page and accept it to use the AI features.';
 $string['error_attemptlockbusy'] = 'Another request for this attempt is already being processed. Please try again in a moment.';
 $string['error_attemptnotfinished'] = 'This attempt is still in progress. Its review is available once you finish it.';
 $string['error_attemptnotinprogress'] = 'This attempt is no longer in progress.';

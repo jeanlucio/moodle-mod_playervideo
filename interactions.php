@@ -68,6 +68,11 @@ $editordata = [
     'duration' => $instance->duration !== null ? (float) $instance->duration : null,
 ];
 
+// The AI tools on this page ask for the site's AI usage policy before their first request.
+$PAGE->requires->js_call_amd('mod_playervideo/ai_policy', 'init', [
+    \mod_playervideo\local\ai_policy::agreed((int) $USER->id)
+        || !\mod_playervideo\local\ai_service::has_ai_source($context),
+]);
 $PAGE->requires->js_call_amd('mod_playervideo/interactions_editor', 'init', []);
 
 echo $OUTPUT->header();

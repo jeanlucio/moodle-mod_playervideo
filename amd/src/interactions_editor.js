@@ -35,6 +35,7 @@ import {getString} from 'core/str';
 import {createPlayer as createYoutubePlayer} from 'mod_playervideo/player_youtube';
 import {createPlayer as createVimeoPlayer} from 'mod_playervideo/player_vimeo';
 import {createPlayer as createHtml5Player} from 'mod_playervideo/player_html5';
+import {ensure as ensureAiPolicy} from 'mod_playervideo/ai_policy';
 import {escapeHtml} from 'mod_playervideo/escape';
 
 /** @var {number} Minimum drag distance, in seconds, to bother saving a trim handle move. */
@@ -519,6 +520,9 @@ const openBatchGenerateModal = async() => {
     toggleBatchAnswerCount();
 
     root.querySelector('#playervideo-batch-generate-btn').addEventListener('click', async(event) => {
+        if (!await ensureAiPolicy()) {
+            return;
+        }
         const button = event.target;
         button.disabled = true;
         try {
@@ -835,6 +839,9 @@ const openDiSummaryModal = async() => {
     select.addEventListener('change', applySelection);
 
     root.querySelector('#playervideo-disummary-generate-btn').addEventListener('click', async(event) => {
+        if (!await ensureAiPolicy()) {
+            return;
+        }
         const button = event.target;
         button.disabled = true;
         try {
@@ -1410,6 +1417,9 @@ const renderQuestionEditor = async(existing) => {
         toggleAnswerCount();
 
         document.getElementById('playervideo-ai-generate-btn').addEventListener('click', async(event) => {
+            if (!await ensureAiPolicy()) {
+                return;
+            }
             const button = event.target;
             button.disabled = true;
             try {
