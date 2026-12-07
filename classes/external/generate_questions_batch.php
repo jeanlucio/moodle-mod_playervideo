@@ -123,6 +123,7 @@ class generate_questions_batch extends external_api {
         $requestcount = max(1, min(self::MAX_COUNT, $params['count']));
         $answercount = max(question_service::MIN_ANSWERS, min(question_service::MAX_ANSWERS, $params['answercount']));
 
+        ai_service::require_enabled_in_context($modulecontext);
         if (!ai_service::has_ai_source($modulecontext)) {
             throw new moodle_exception('error_noaisource', 'mod_playervideo');
         }

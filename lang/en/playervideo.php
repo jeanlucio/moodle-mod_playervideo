@@ -93,6 +93,7 @@ $string['engagementdropoff'] = 'Biggest drop-off: {$a}';
 $string['engagementleastwatched'] = 'Least watched: {$a}';
 $string['engagementmostwatched'] = 'Most watched: {$a}';
 $string['engagementreportheader'] = 'Class engagement timeline';
+$string['error_aidisabledincourse'] = 'The AI tools are turned off in this course.';
 $string['error_aigenerate'] = 'The AI could not generate a question right now. Try again in a moment.';
 $string['error_aiinvalidresponse'] = 'The AI returned an unexpected response. Try again.';
 $string['error_aipolicy'] = 'You have not accepted this site\'s AI usage policy yet. Reload the page and accept it to use the AI features.';

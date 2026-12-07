@@ -40,6 +40,8 @@
   Conteúdo gerado por IA (texto de pergunta, resumos em leitura fácil, comentário de correção) é
   tratado como entrada não confiável: renderizado com `format_text()`/escapado, nunca confiado
   ou inserido como HTML cru.
+* Num curso (ou atividade) com a opção "Permitir ferramentas de IA para este curso" desligada (Moodle 5.1+), todo
+  web service de IA recusa com esse motivo e nada é enviado a fonte nenhuma, o AI Hub incluído.
 * Texto rico (notas, legendas, respostas, comentário de IA) é sempre renderizado via
   `format_text()` — nunca impresso cru.
 * Compatível com a External API do Moodle.

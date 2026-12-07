@@ -11,60 +11,66 @@ validação ao vivo de ponta a ponta contra provedores de IA reais (Gemini/Groq/
 
 | Arquivo de teste | Casos |
 |-------------------|------:|
-| `save_interaction_test.php` | 15 |
-| `submit_answer_test.php` | 8 |
-| `generate_questions_batch_test.php` | 8 |
-| `save_caption_test.php` | 7 |
+| `save_interaction_test.php` | 17 |
+| `generate_questions_batch_test.php` | 13 |
+| `save_progress_test.php` | 13 |
+| `submit_answer_test.php` | 11 |
+| `generate_question_ai_test.php` | 8 |
+| `generate_response_correction_test.php` | 8 |
+| `get_attempt_review_test.php` | 8 |
 | `create_question_test.php` | 7 |
-| `start_attempt_test.php` | 6 |
-| `generate_response_correction_test.php` | 6 |
-| `generate_question_ai_test.php` | 6 |
-| `save_progress_test.php` | 5 |
-| `save_trim_test.php` | 4 |
-| `save_di_summary_test.php` | 4 |
-| `review_response_test.php` | 4 |
-| `get_poll_results_test.php` | 4 |
-| `get_attempt_review_test.php` | 4 |
-| `generate_di_summary_test.php` | 4 |
+| `get_report_test.php` | 7 |
+| `save_caption_test.php` | 7 |
+| `start_attempt_test.php` | 7 |
+| `save_trim_test.php` | 6 |
+| `review_response_test.php` | 5 |
 | `finish_attempt_test.php` | 4 |
-| `get_report_test.php` | 3 |
-| `get_interactions_test.php` | 3 |
+| `generate_di_summary_test.php` | 4 |
+| `get_poll_results_test.php` | 4 |
+| `save_di_summary_test.php` | 4 |
 | `get_captions_test.php` | 3 |
-| `search_questions_test.php` | 2 |
-| `get_pending_corrections_test.php` | 2 |
+| `get_interactions_test.php` | 3 |
+| `get_pending_corrections_test.php` | 3 |
+| `search_questions_test.php` | 3 |
 | `get_di_summaries_test.php` | 2 |
-| **Subtotal** | **111** |
+| **Subtotal** | **147** |
 
 ### Testes de Serviços de Domínio (`tests/local/`)
 
 | Arquivo de teste | Casos |
 |-------------------|------:|
+| `segment_tracker_test.php` | 22 |
 | `question_service_test.php` | 19 |
+| `hud_service_test.php` | 18 |
 | `attempt_manager_test.php` | 16 |
-| `hud_service_test.php` | 16 |
 | `video_source_test.php` | 9 |
+| `engagement_aggregator_test.php` | 8 |
 | `caption_service_test.php` | 7 |
+| `ai_policy_test.php` | 4 |
+| `di_summary_service_test.php` | 4 |
 | `intro_service_test.php` | 4 |
-| `di_summary_service_test.php` | 3 |
+| `ai_course_switch_test.php` | 3 |
+| `attempt_lock_test.php` | 3 |
 | `transcript_service_test.php` | 3 |
 | `ai_service_test.php` | 2 |
-| **Subtotal** | **79** |
+| **Subtotal** | **122** |
 
 ### Testes de Biblioteca, Conclusão, Saída, Privacidade, Backup e Isolamento
 
 | Arquivo de teste | Casos |
 |-------------------|------:|
-| `lib_test.php` | 15 |
-| `privacy/provider_test.php` | 14 |
-| `mod_form_test.php` | 17 |
-| `backup_restore_test.php` | 9 |
+| `lib_test.php` | 23 |
+| `mod_form_test.php` | 22 |
+| `privacy/provider_test.php` | 15 |
+| `backup_restore_test.php` | 12 |
 | `cross_instance_security_test.php` | 6 |
 | `completion/custom_completion_test.php` | 4 |
+| `lib_reset_userdata_test.php` | 3 |
 | `uninstall_test.php` | 2 |
 | `output/view_render_test.php` | 1 |
-| **Subtotal** | **68** |
+| **Subtotal** | **88** |
 
-| **Total Geral** | **258** |
+| **Total Geral** | **357** |
 
 ```bash
 vendor/bin/phpunit --bootstrap lib/phpunit/bootstrap.php mod/playervideo

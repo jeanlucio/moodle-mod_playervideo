@@ -92,6 +92,7 @@ class generate_di_summary extends external_api {
             throw new moodle_exception('error_nocaptionforlanguage', 'mod_playervideo');
         }
 
+        ai_service::require_enabled_in_context($context);
         if (!ai_service::has_ai_source($context)) {
             throw new moodle_exception('error_noaisource', 'mod_playervideo');
         }

@@ -107,6 +107,7 @@ class generate_question_ai extends external_api {
             throw new moodle_exception('error_invalidqtype', 'mod_playervideo');
         }
 
+        ai_service::require_enabled_in_context($modulecontext);
         if (!ai_service::has_ai_source($modulecontext)) {
             throw new moodle_exception('error_noaisource', 'mod_playervideo');
         }

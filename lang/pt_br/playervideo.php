@@ -93,6 +93,7 @@ $string['engagementdropoff'] = 'Maior queda: {$a}';
 $string['engagementleastwatched'] = 'Menos assistido: {$a}';
 $string['engagementmostwatched'] = 'Mais assistido: {$a}';
 $string['engagementreportheader'] = 'Linha do tempo de engajamento da turma';
+$string['error_aidisabledincourse'] = 'As ferramentas de IA estão desativadas neste curso.';
 $string['error_aigenerate'] = 'A IA não conseguiu gerar uma pergunta agora. Tente novamente em instantes.';
 $string['error_aiinvalidresponse'] = 'A IA devolveu uma resposta inesperada. Tente novamente.';
 $string['error_aipolicy'] = 'Você ainda não aceitou a política de uso de IA deste site. Recarregue a página e aceite-a para usar os recursos de IA.';

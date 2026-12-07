@@ -38,6 +38,8 @@
   this plugin needs no `add_external_location_link()` of its own. AI-generated content (question
   text, easy-read summaries, grading feedback) is treated as untrusted input: rendered with
   `format_text()`/escaped, never trusted or inserted as raw HTML.
+* In a course (or activity) whose "Allow AI tools for this course" setting is off (Moodle 5.1+), every AI web
+  service refuses with that reason and nothing is sent to any source, the AI Hub included.
 * Rich text (notes, captions, responses, AI feedback) is always rendered through
   `format_text()` — never printed raw.
 * Moodle External API compliant.

@@ -95,6 +95,7 @@ class generate_response_correction extends external_api {
             throw new moodle_exception('error_notanopenquestion', 'mod_playervideo');
         }
 
+        ai_service::require_enabled_in_context($context);
         if (!ai_service::has_ai_source($context)) {
             throw new moodle_exception('error_noaisource', 'mod_playervideo');
         }
