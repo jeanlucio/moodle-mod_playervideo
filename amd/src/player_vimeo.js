@@ -34,26 +34,19 @@
 let apiPromise = null;
 
 /**
- * Loads the Vimeo Player.js script once, resolving when window.Vimeo.Player is usable.
+ * Loads the Vimeo Player.js script once, resolving with its Player class.
  *
- * @returns {Promise<void>}
+ * Player.js is a UMD bundle: on a page that has RequireJS (every Moodle page) it registers itself
+ * as an anonymous AMD module and never sets window.Vimeo, so it must be loaded through RequireJS.
+ *
+ * @returns {Promise<Function>} The Vimeo Player class.
  */
 const loadApi = () => {
-    if (apiPromise) {
-        return apiPromise;
+    if (!apiPromise) {
+        apiPromise = new Promise((resolve, reject) => {
+            window.require(['https://player.vimeo.com/api/player.js'], resolve, reject);
+        });
     }
-
-    apiPromise = new Promise((resolve) => {
-        if (window.Vimeo && window.Vimeo.Player) {
-            resolve();
-            return;
-        }
-
-        const tag = document.createElement('script');
-        tag.src = 'https://player.vimeo.com/api/player.js';
-        tag.addEventListener('load', () => resolve());
-        document.head.appendChild(tag);
-    });
 
     return apiPromise;
 };
@@ -66,9 +59,9 @@ const loadApi = () => {
  * @returns {Promise<object>} The player interface.
  */
 export const createPlayer = async(targetId, embedUrl) => {
-    await loadApi();
+    const VimeoPlayer = await loadApi();
 
-    const vimeoplayer = new window.Vimeo.Player(targetId, {url: embedUrl, controls: false});
+    const vimeoplayer = new VimeoPlayer(targetId, {url: embedUrl, controls: false});
     await vimeoplayer.ready();
 
     return {
