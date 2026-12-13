@@ -107,7 +107,8 @@ final class video_source_test extends \advanced_testcase {
     }
 
     /**
-     * Tests that a youtube instance resolves to the youtube embed URL for its extracted id.
+     * Tests that a youtube instance resolves to the privacy-enhanced embed URL for its extracted id, so the
+     * player does not set tracking cookies on a student who has to watch the video.
      *
      * @return void
      */
@@ -115,11 +116,11 @@ final class video_source_test extends \advanced_testcase {
         $result = video_source::get_embed_url('youtube', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', null);
 
         $this->assertNotNull($result);
-        $this->assertSame('https://www.youtube.com/embed/dQw4w9WgXcQ', $result->out(false));
+        $this->assertSame('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ', $result->out(false));
     }
 
     /**
-     * Tests that a vimeo instance resolves to the vimeo player URL for its extracted id.
+     * Tests that a vimeo instance resolves to the vimeo player URL for its extracted id, with Do Not Track on.
      *
      * @return void
      */
@@ -127,7 +128,7 @@ final class video_source_test extends \advanced_testcase {
         $result = video_source::get_embed_url('vimeo', 'https://vimeo.com/12345678', null);
 
         $this->assertNotNull($result);
-        $this->assertSame('https://player.vimeo.com/video/12345678', $result->out(false));
+        $this->assertSame('https://player.vimeo.com/video/12345678?dnt=1', $result->out(false));
     }
 
     /**

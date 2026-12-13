@@ -55,13 +55,14 @@ const loadApi = () => {
  * Creates a Vimeo Player.js instance targeting the given placeholder element.
  *
  * @param {string} targetId Id of the placeholder element Player.js replaces in place.
- * @param {string} embedUrl Resolved embed URL (https://player.vimeo.com/video/{id}).
+ * @param {string} embedUrl Resolved embed URL (https://player.vimeo.com/video/{id}?dnt=1).
  * @returns {Promise<object>} The player interface.
  */
 export const createPlayer = async(targetId, embedUrl) => {
     const VimeoPlayer = await loadApi();
 
-    const vimeoplayer = new VimeoPlayer(targetId, {url: embedUrl, controls: false});
+    // Do Not Track turns off Vimeo's session and statistics tracking of a student who has to watch the video.
+    const vimeoplayer = new VimeoPlayer(targetId, {url: embedUrl, controls: false, dnt: true});
     await vimeoplayer.ready();
 
     return {

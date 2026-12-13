@@ -77,14 +77,17 @@ class video_source {
             return $fileurl;
         }
 
+        // The students have to watch the video, so the players are set not to track them: YouTube's
+        // privacy-enhanced host sets no cookies until playback starts, and Vimeo's dnt=1 turns off its
+        // session and statistics tracking.
         if ($videotype === 'youtube' && $videourl !== null) {
             $id = self::get_youtube_id($videourl);
-            return $id !== null ? new moodle_url("https://www.youtube.com/embed/$id") : null;
+            return $id !== null ? new moodle_url("https://www.youtube-nocookie.com/embed/$id") : null;
         }
 
         if ($videotype === 'vimeo' && $videourl !== null) {
             $id = self::get_vimeo_id($videourl);
-            return $id !== null ? new moodle_url("https://player.vimeo.com/video/$id") : null;
+            return $id !== null ? new moodle_url("https://player.vimeo.com/video/$id", ['dnt' => 1]) : null;
         }
 
         return null;

@@ -65,6 +65,9 @@ const loadApi = () => {
             resolve();
         };
 
+        // The loader exists only on www.youtube.com (youtube-nocookie.com answers 404), and its response sets
+        // YouTube cookies. The player itself runs on youtube-nocookie.com (see the host option below), which
+        // sends its playback statistics without them.
         const tag = document.createElement('script');
         tag.src = 'https://www.youtube.com/iframe_api';
         document.head.appendChild(tag);
@@ -75,7 +78,7 @@ const loadApi = () => {
 
 /**
  * Extracts the YouTube video id from an already-resolved embed URL
- * (https://www.youtube.com/embed/{id}), as produced server-side by video_source::get_embed_url().
+ * (https://www.youtube-nocookie.com/embed/{id}), as produced server-side by video_source::get_embed_url().
  *
  * @param {string} embedUrl Resolved embed URL.
  * @returns {string}
@@ -104,7 +107,9 @@ export const createPlayer = async(targetId, embedUrl) => {
         readyResolve = resolve;
     });
 
+    // The privacy-enhanced host sets no tracking cookies on a student who has to watch the video.
     const ytplayer = new window.YT.Player(targetId, {
+        host: 'https://www.youtube-nocookie.com',
         videoId,
         playerVars: {playsinline: 1, controls: 0, disablekb: 1},
         events: {
