@@ -25,14 +25,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
-    require_once(__DIR__ . '/lib.php');
-
     $settings->add(new admin_setting_configselect(
         'mod_playervideo/grademethod',
         get_string('grademethod', 'mod_playervideo'),
         '',
         \mod_playervideo\local\attempt_manager::GRADE_HIGHEST,
-        playervideo_get_grademethod_options()
+        \mod_playervideo\local\attempt_manager::get_grademethod_options()
     ));
 
     $settings->add(new admin_setting_configcheckbox(

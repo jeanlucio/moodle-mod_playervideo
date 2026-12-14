@@ -77,22 +77,6 @@ function playervideo_supports(string $feature): mixed {
 }
 
 /**
- * Returns the available grading method options, keyed by their attempt_manager::GRADE_*
- * constant. Single source of truth shared by the settings form dropdown and anywhere else
- * that needs to describe the same four methods identically.
- *
- * @return array<int, string>
- */
-function playervideo_get_grademethod_options(): array {
-    return [
-        attempt_manager::GRADE_HIGHEST => get_string('grademethod_highest', 'mod_playervideo'),
-        attempt_manager::GRADE_AVERAGE => get_string('grademethod_average', 'mod_playervideo'),
-        attempt_manager::GRADE_FIRST => get_string('grademethod_first', 'mod_playervideo'),
-        attempt_manager::GRADE_LAST => get_string('grademethod_last', 'mod_playervideo'),
-    ];
-}
-
-/**
  * Creates or updates the grade item for a playervideo instance.
  *
  * @param stdClass $instance Activity instance (must have id, course, name, grade, gradepass).

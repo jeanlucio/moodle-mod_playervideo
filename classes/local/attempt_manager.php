@@ -52,6 +52,23 @@ class attempt_manager {
     public const GRADE_LAST = 4;
 
     /**
+     * Returns the available grading method options, keyed by their GRADE_* constant.
+     *
+     * Single source of truth shared by the site default (settings.php) and the activity form, so
+     * both describe the same four methods identically.
+     *
+     * @return array
+     */
+    public static function get_grademethod_options(): array {
+        return [
+            self::GRADE_HIGHEST => get_string('grademethod_highest', 'mod_playervideo'),
+            self::GRADE_AVERAGE => get_string('grademethod_average', 'mod_playervideo'),
+            self::GRADE_FIRST => get_string('grademethod_first', 'mod_playervideo'),
+            self::GRADE_LAST => get_string('grademethod_last', 'mod_playervideo'),
+        ];
+    }
+
+    /**
      * Returns the student's attempt still in progress or pending correction, if any.
      *
      * @param int $playervideoid The activity instance id.

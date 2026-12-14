@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 require_once(__DIR__ . '/../../course/moodleform_mod.php');
-require_once(__DIR__ . '/lib.php');
 
+use mod_playervideo\local\attempt_manager;
 use mod_playervideo\local\hud_service;
 use mod_playervideo\local\video_source;
 
@@ -112,7 +112,7 @@ class mod_playervideo_mod_form extends moodleform_mod {
             'select',
             'grademethod',
             get_string('grademethod', 'mod_playervideo'),
-            playervideo_get_grademethod_options()
+            attempt_manager::get_grademethod_options()
         );
         $mform->setType('grademethod', PARAM_INT);
         $mform->setDefault('grademethod', \mod_playervideo\local\attempt_manager::GRADE_HIGHEST);

@@ -474,4 +474,18 @@ final class attempt_manager_test extends \advanced_testcase {
         $this->assertSame(90.0, $bulk[$otheruserid]);
         $this->assertNull($bulk[$userwithnothing]);
     }
+
+    /**
+     * The four grading methods are offered, keyed by their constant, without lib.php loaded.
+     */
+    public function test_get_grademethod_options_lists_the_four_methods(): void {
+        $options = attempt_manager::get_grademethod_options();
+
+        $this->assertSame(
+            [attempt_manager::GRADE_HIGHEST, attempt_manager::GRADE_AVERAGE, attempt_manager::GRADE_FIRST,
+                attempt_manager::GRADE_LAST],
+            array_keys($options)
+        );
+        $this->assertSame(get_string('grademethod_highest', 'mod_playervideo'), $options[attempt_manager::GRADE_HIGHEST]);
+    }
 }
