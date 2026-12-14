@@ -34,6 +34,7 @@ $string['addmarkerat'] = 'Adicionar marcação em {$a}';
 $string['addpolloption'] = 'Adicionar opção';
 $string['aianswercount'] = 'Número de alternativas';
 $string['aicontext'] = 'O que está acontecendo no vídeo neste ponto? (opcional)';
+$string['aicorrectionnotice'] = 'Sua resposta pode ser enviada a um serviço de inteligência artificial para sugerir uma nota ao professor. Não escreva dados pessoais.';
 $string['aisuggestionlabel'] = 'Sugestão da IA';
 $string['aiusage_batch'] = 'Gerar perguntas a partir de transcript (PlayerVideo)';
 $string['aiusage_correction'] = 'Corrigir questão aberta (PlayerVideo)';

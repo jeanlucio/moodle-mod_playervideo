@@ -1094,10 +1094,13 @@ const finishAttempt = async(nativeended) => {
  * Builds the multichoice/truefalse answer options as radio inputs, or a free-text textarea
  * for an open question.
  *
+ * An open answer may later be sent to an AI service for a grading suggestion, so the textarea
+ * carries a notice saying so whenever the page reports an AI source (playerData.aicorrection).
+ *
  * @param {object} question Blind-JSON question data (id, type, text, options).
  * @param {HTMLElement} container Element to append the answer input(s) to.
  */
-const buildAnswerInput = (question, container) => {
+const buildAnswerInput = async(question, container) => {
     if (question.options.length > 0) {
         question.options.forEach((option) => {
             const wrapper = document.createElement('div');
@@ -1114,6 +1117,14 @@ const buildAnswerInput = (question, container) => {
         textarea.className = 'form-control';
         textarea.id = 'playervideo-open-response';
         container.appendChild(textarea);
+        if (playerData.aicorrection) {
+            const notice = document.createElement('p');
+            notice.className = 'form-text';
+            notice.id = 'playervideo-open-response-ainotice';
+            notice.textContent = await getString('aicorrectionnotice', 'mod_playervideo');
+            textarea.setAttribute('aria-describedby', notice.id);
+            container.appendChild(notice);
+        }
     }
 };
 
@@ -1368,7 +1379,7 @@ const pauseForInteraction = async(interaction) => {
 
         const answercontainer = document.createElement('div');
         answercontainer.className = 'mb-2';
-        buildAnswerInput(interaction.question, answercontainer);
+        await buildAnswerInput(interaction.question, answercontainer);
         body.appendChild(answercontainer);
 
         const confirmbutton = document.createElement('button');

@@ -24,6 +24,7 @@
 
 require(__DIR__ . '/../../config.php');
 
+use mod_playervideo\local\ai_service;
 use mod_playervideo\local\attempt_manager;
 use mod_playervideo\local\di_summary_service;
 use mod_playervideo\local\intro_service;
@@ -195,6 +196,9 @@ $playerdata = [
     'lastposition' => $progress !== false && $progress->lastposition !== null ? (float) $progress->lastposition : null,
     'segments' => $progress !== false && $progress->segments !== null ? $progress->segments : '[]',
     'disummary' => $approvedsummary !== null ? $approvedsummary->content : null,
+    // An open answer may be sent to an AI service when the teacher asks for a grading suggestion,
+    // so the student is told next to the answer field whenever an AI source is available here.
+    'aicorrection' => ai_service::has_ai_source($context),
 ];
 
 echo $OUTPUT->header();

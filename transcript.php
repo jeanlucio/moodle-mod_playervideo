@@ -25,6 +25,7 @@
 
 require(__DIR__ . '/../../config.php');
 
+use mod_playervideo\local\ai_service;
 use mod_playervideo\local\attempt_manager;
 use mod_playervideo\local\transcript_service;
 
@@ -58,6 +59,8 @@ $transcriptdata = [
     'blocks' => $blocks,
     'hasopenattempt' => $hasopenattempt,
     'canstartnew' => attempt_manager::can_start_new_attempt($instance->id, $userid, (int) $instance->maxattempts),
+    // Same notice as on the video page: an open answer may reach an AI service through the teacher.
+    'aicorrection' => ai_service::has_ai_source($context),
 ];
 
 echo $OUTPUT->header();

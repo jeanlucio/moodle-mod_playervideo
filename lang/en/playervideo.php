@@ -34,6 +34,7 @@ $string['addmarkerat'] = 'Add marker at {$a}';
 $string['addpolloption'] = 'Add option';
 $string['aianswercount'] = 'Number of answer options';
 $string['aicontext'] = 'What is happening in the video at this point? (optional)';
+$string['aicorrectionnotice'] = 'Your answer may be sent to an artificial intelligence service to suggest a grade to your teacher. Do not include personal data.';
 $string['aisuggestionlabel'] = 'AI suggestion';
 $string['aiusage_batch'] = 'Generate questions from transcript (PlayerVideo)';
 $string['aiusage_correction'] = 'Grade open question (PlayerVideo)';

@@ -321,6 +321,10 @@ video.ph-video-embed {
     color: var(--pv-ink-text, #eeeae2);
 }
 
+.path-mod-playervideo .playervideo-overlay-card .form-text {
+    color: var(--pv-ink-text-dim, #a6acb8);
+}
+
 .path-mod-playervideo .playervideo-overlay-card .btn-primary {
     background: var(--pv-accent);
     border-color: var(--pv-accent);

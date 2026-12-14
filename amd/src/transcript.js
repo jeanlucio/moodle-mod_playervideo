@@ -235,6 +235,15 @@ const renderQuestionBlock = async(container, block, interactive) => {
         textarea.className = 'form-control';
         textarea.id = `${inputname}-open`;
         inputscontainer.appendChild(textarea);
+        // Same AI notice as the video page (player.js buildAnswerInput()).
+        if (transcriptData.aicorrection) {
+            const notice = document.createElement('p');
+            notice.className = 'form-text';
+            notice.id = `${inputname}-ainotice`;
+            notice.textContent = await getString('aicorrectionnotice', 'mod_playervideo');
+            textarea.setAttribute('aria-describedby', notice.id);
+            inputscontainer.appendChild(notice);
+        }
     }
     container.appendChild(inputscontainer);
 
