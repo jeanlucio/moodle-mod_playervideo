@@ -58,6 +58,32 @@ class ai_service {
     }
 
     /**
+     * Tells whether a teacher may ask an AI service for a grading suggestion on a student's open answer.
+     *
+     * The grading suggestion is the only AI use that sends something a student wrote, so the site can
+     * turn it off on its own (mod_playervideo/aicorrection) and keep the AI tools that work on the
+     * teacher's content. The notice next to the student's answer field follows the same answer.
+     *
+     * @param context $context Context of the activity.
+     * @return bool
+     */
+    public static function correction_available(context $context): bool {
+        return self::correction_allowed() && self::has_ai_source($context);
+    }
+
+    /**
+     * Tells whether the site allows AI grading suggestions at all.
+     *
+     * A site upgraded before the setting existed has no value until an admin saves the settings
+     * page; it counts as on, the setting's default.
+     *
+     * @return bool
+     */
+    public static function correction_allowed(): bool {
+        return get_config('mod_playervideo', 'aicorrection') !== '0';
+    }
+
+    /**
      * Tells whether the course (or the activity) of a context has the AI tools turned on.
      *
      * The switch says whether the course accepts AI tools at all, whoever provides them, so it

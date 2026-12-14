@@ -60,7 +60,7 @@ $transcriptdata = [
     'hasopenattempt' => $hasopenattempt,
     'canstartnew' => attempt_manager::can_start_new_attempt($instance->id, $userid, (int) $instance->maxattempts),
     // Same notice as on the video page: an open answer may reach an AI service through the teacher.
-    'aicorrection' => ai_service::has_ai_source($context),
+    'aicorrection' => ai_service::correction_available($context),
 ];
 
 echo $OUTPUT->header();

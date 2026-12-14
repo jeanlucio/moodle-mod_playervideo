@@ -36,6 +36,7 @@ use mod_playervideo\local\question_service;
  * generate_di_summary_test.
  *
  * @covers \mod_playervideo\external\generate_response_correction
+ * @covers \mod_playervideo\local\ai_service
  */
 final class generate_response_correction_test extends \advanced_testcase {
     /** @var \stdClass Course used by every test. */
@@ -46,6 +47,14 @@ final class generate_response_correction_test extends \advanced_testcase {
 
     /** @var \context_module Context of the instance's course module. */
     private \context_module $context;
+
+    #[\Override]
+    protected function tearDown(): void {
+        if (class_exists(\local_aihub\ai::class)) {
+            \local_aihub\ai::set_client_for_testing(null);
+        }
+        parent::tearDown();
+    }
 
     #[\Override]
     protected function setUp(): void {
@@ -161,6 +170,63 @@ final class generate_response_correction_test extends \advanced_testcase {
 
         $this->assertTrue($result['error']);
         $this->assertSame('error_noaisource', $result['exception']->errorcode);
+    }
+
+    /**
+     * With the site setting off, the call is refused, before the AI-source check.
+     */
+    public function test_rejects_when_the_site_turned_ai_grading_suggestions_off(): void {
+        set_config('aicorrection', 0, 'mod_playervideo');
+        $responseid = $this->create_pending_response($this->create_essay_question());
+
+        $result = $this->call(['responseid' => $responseid]);
+
+        $this->assertTrue($result['error']);
+        $this->assertSame('error_aicorrectiondisabled', $result['exception']->errorcode);
+    }
+
+    /**
+     * The site setting decides whether a student's answer may reach an AI service: on (and by
+     * default) the hub receives it, off nothing is sent and the suggestion is not offered.
+     */
+    public function test_ai_grading_suggestions_follow_the_site_setting(): void {
+        global $USER;
+        if (!class_exists(\local_aihub\ai::class)) {
+            $this->markTestSkipped('local_aihub is not installed.');
+        }
+        \core_ai\manager::user_policy_accepted((int) $USER->id, \context_system::instance()->id);
+        set_config('gemini_key', 'site-gemini', 'local_aihub');
+        $client = new class extends \local_aihub\local\client {
+            /** @var int Number of requests the hub received. */
+            public int $calls = 0;
+
+            #[\Override]
+            public function generate_text(string $system, string $user, bool $jsonmode = false, ?int $userid = null): array {
+                $this->calls++;
+                return ['success' => true, 'data' => '{"score": 0.5, "feedback": "Ok."}', 'provider' => 'Stub',
+                    'model' => '', 'keysource' => 'site', 'message' => '', 'attempts' => []];
+            }
+        };
+        \local_aihub\ai::set_client_for_testing($client);
+        $questionid = $this->create_essay_question();
+
+        // A site upgraded before the setting existed has no value yet: it counts as on.
+        unset_config('aicorrection', 'mod_playervideo');
+        $this->assertTrue(\mod_playervideo\local\ai_service::correction_available($this->context));
+        $result = $this->call(['responseid' => $this->create_pending_response($questionid)]);
+        $this->assertFalse($result['error']);
+        $this->assertSame(1, $client->calls);
+
+        set_config('aicorrection', 0, 'mod_playervideo');
+        $this->assertFalse(\mod_playervideo\local\ai_service::correction_available($this->context));
+        $this->assertTrue(\mod_playervideo\local\ai_service::has_ai_source($this->context));
+        $result = $this->call(['responseid' => $this->create_pending_response($questionid)]);
+        $this->assertTrue($result['error']);
+        $this->assertSame('error_aicorrectiondisabled', $result['exception']->errorcode);
+        $this->assertSame(1, $client->calls);
+
+        set_config('aicorrection', 1, 'mod_playervideo');
+        $this->assertTrue(\mod_playervideo\local\ai_service::correction_available($this->context));
     }
 
     /**

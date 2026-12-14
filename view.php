@@ -198,7 +198,7 @@ $playerdata = [
     'disummary' => $approvedsummary !== null ? $approvedsummary->content : null,
     // An open answer may be sent to an AI service when the teacher asks for a grading suggestion,
     // so the student is told next to the answer field whenever an AI source is available here.
-    'aicorrection' => ai_service::has_ai_source($context),
+    'aicorrection' => ai_service::correction_available($context),
 ];
 
 echo $OUTPUT->header();

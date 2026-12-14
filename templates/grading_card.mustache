@@ -20,9 +20,10 @@
     One response card in the open-question correction queue: question and answer context plus
     the grade and feedback form the teacher confirms via review_response. Rendered client-side
     via core/templates from amd/src/grading.js, which then wires the Generate and Confirm
-    buttons. Only questiontext is trusted HTML (format_text()'d with the module context on the
-    server, question_service), so it alone is rendered unescaped; responsetext and aifeedback
-    are PARAM_TEXT and escaped by the template.
+    buttons. The Generate button is left out when the AI grading suggestion is not offered
+    (aicorrection: site setting off, or no AI source). Only questiontext is trusted HTML
+    (format_text()'d with the module context on the server, question_service), so it alone is
+    rendered unescaped; responsetext and aifeedback are PARAM_TEXT and escaped by the template.
 
     Example context (json):
     {
@@ -33,7 +34,8 @@
         "responsetext": "Plants turn light into energy.",
         "maxgrade": 1,
         "gradevalue": "0.8",
-        "aifeedback": "Good start, add the role of chlorophyll."
+        "aifeedback": "Good start, add the role of chlorophyll.",
+        "aicorrection": true
     }
 }}
 <div class="card mb-3 p-3" data-responseid="{{responseid}}">
@@ -45,9 +47,11 @@
     <label class="playervideo-field-label mt-2">{{#str}}studentanswerlabel, mod_playervideo{{/str}}</label>
     <div class="playervideo-student-answer">{{responsetext}}</div>
     <div class="playervideo-ai-block mt-2"></div>
+    {{#aicorrection}}
     <button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-action="generate">
         {{#str}}generate, mod_playervideo{{/str}}
     </button>
+    {{/aicorrection}}
     <label class="playervideo-field-label mt-2" for="playervideo-grade-{{responseid}}">
         {{#str}}gradelabel, mod_playervideo{{/str}} (0&ndash;{{maxgrade}})
     </label>

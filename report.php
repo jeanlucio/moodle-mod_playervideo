@@ -46,12 +46,13 @@ $PAGE->set_heading($course->fullname);
 $PAGE->set_pagelayout('incourse');
 
 if ($canreview) {
-    // The AI tools on this page ask for the site's AI usage policy before their first request.
+    // The AI grading suggestion is the only AI tool on this page; it asks for the site's AI usage
+    // policy before its first request, and is not offered at all where the site turned it off.
+    $aicorrection = \mod_playervideo\local\ai_service::correction_available($context);
     $PAGE->requires->js_call_amd('mod_playervideo/ai_policy', 'init', [
-        \mod_playervideo\local\ai_policy::agreed((int) $USER->id)
-            || !\mod_playervideo\local\ai_service::has_ai_source($context),
+        \mod_playervideo\local\ai_policy::agreed((int) $USER->id) || !$aicorrection,
     ]);
-    $PAGE->requires->js_call_amd('mod_playervideo/grading', 'init', [(int) $instance->id]);
+    $PAGE->requires->js_call_amd('mod_playervideo/grading', 'init', [(int) $instance->id, $aicorrection]);
 }
 if ($canviewreports) {
     $PAGE->requires->js_call_amd('mod_playervideo/report', 'init', [(int) $instance->id]);

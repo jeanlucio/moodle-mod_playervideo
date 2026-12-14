@@ -35,6 +35,13 @@ if ($hassiteconfig) {
         playervideo_get_grademethod_options()
     ));
 
+    $settings->add(new admin_setting_configcheckbox(
+        'mod_playervideo/aicorrection',
+        get_string('aicorrection', 'mod_playervideo'),
+        get_string('aicorrection_desc', 'mod_playervideo'),
+        1
+    ));
+
     if (\mod_playervideo\local\hud_service::is_outdated()) {
         $settings->add(new admin_setting_heading(
             'mod_playervideo/hudoutdated',

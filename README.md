@@ -46,7 +46,9 @@ No manual capability assignment is needed for standard roles. AI-assisted featur
 (question generation, easy-read summaries, grading suggestions) are entirely optional and
 degrade gracefully without a configured source, as covered in the
 [Requirements](https://jeanlucio.github.io/moodle-mod_playervideo/#requirements) section of the
-full documentation.
+full documentation. Grading suggestions are the only one that sends what a student wrote (their
+open answers), and students are told so next to the answer field; an administrator can turn them
+off on their own with the **Allow AI grading suggestions** setting.
 
 ### 🆘 Support
 
@@ -99,7 +101,9 @@ Nenhuma atribuição manual de capability é necessária pros papéis padrão. A
 assistidas por IA (geração de pergunta, resumos em leitura fácil, sugestões de correção) são
 inteiramente opcionais e degradam graciosamente sem uma fonte configurada, conforme explicado
 na seção [Requisitos](https://jeanlucio.github.io/moodle-mod_playervideo/pt.html#requirements)
-da documentação completa.
+da documentação completa. As sugestões de correção são as únicas que enviam o que o estudante
+escreveu (as respostas abertas), e o estudante é avisado junto da caixa de resposta; o
+administrador pode desligá-las sozinhas na configuração **Permitir sugestão de correção por IA**.
 
 ### 🆘 Suporte
 

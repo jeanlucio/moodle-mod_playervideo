@@ -33,6 +33,9 @@ import {escapeHtml} from 'mod_playervideo/escape';
 /** @var {number} The instance id this grading queue belongs to. */
 let playerVideoId = 0;
 
+/** @var {boolean} Whether the AI grading suggestion is offered (site setting and an AI source). */
+let aiCorrection = false;
+
 /**
  * Calls one mod_playervideo Web Service method directly.
  *
@@ -105,6 +108,7 @@ const renderCard = async(response) => {
         maxgrade: response.maxgrade,
         gradevalue: response.aigrade !== null ? response.aigrade : '',
         aifeedback: response.aifeedback,
+        aicorrection: aiCorrection,
     });
     const wrapper = document.createElement('div');
     wrapper.innerHTML = html;
@@ -112,7 +116,7 @@ const renderCard = async(response) => {
 
     renderAiBlock(card, response.aifeedback, aisuggestionlabel);
 
-    card.querySelector('[data-action="generate"]').addEventListener('click', async(event) => {
+    card.querySelector('[data-action="generate"]')?.addEventListener('click', async(event) => {
         if (!await ensureAiPolicy()) {
             return;
         }
@@ -185,6 +189,9 @@ const applySuggestion = async(response, result, aisuggestionlabel) => {
  * @returns {Promise<HTMLElement|null>} The button, or null if every response already has one.
  */
 const renderGenerateAllButton = async(pending) => {
+    if (!aiCorrection) {
+        return null;
+    }
     const targets = pending.filter((response) => response.aigrade === null);
     if (targets.length === 0) {
         return null;
@@ -264,9 +271,11 @@ const loadPending = async() => {
  * Initialises the correction queue for one instance.
  *
  * @param {number} instanceid PlayerVideo instance id.
+ * @param {boolean} aicorrection Whether the AI grading suggestion is offered.
  * @returns {Promise<void>}
  */
-export const init = (instanceid) => {
+export const init = (instanceid, aicorrection) => {
     playerVideoId = instanceid;
+    aiCorrection = aicorrection;
     return loadPending();
 };
