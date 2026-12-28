@@ -555,7 +555,9 @@ const openBatchGenerateModal = async() => {
         }
         button.disabled = true;
         try {
-            await saveCaptionWithOverwriteConfirm(editorData.playervideoid, lang, transcript);
+            if (!await saveCaptionWithOverwriteConfirm(editorData.playervideoid, lang, transcript)) {
+                return;
+            }
             Notification.addNotification({
                 message: await getString('captionsaved', 'mod_playervideo'),
                 type: 'success',
@@ -576,7 +578,7 @@ const openBatchGenerateModal = async() => {
  * @param {number} playervideoid PlayerVideo instance id.
  * @param {string} lang Language code, already trimmed/lowercased.
  * @param {string} content Caption content to save.
- * @returns {Promise<void>} Resolves once saved, or once the teacher declines to overwrite.
+ * @returns {Promise<boolean>} True once saved, false once the teacher declines to overwrite.
  */
 const saveCaptionWithOverwriteConfirm = async(playervideoid, lang, content) => {
     const existing = await call('mod_playervideo_get_captions', {playervideoid});
@@ -588,21 +590,24 @@ const saveCaptionWithOverwriteConfirm = async(playervideoid, lang, content) => {
             getString('confirmoverwritecaption', 'mod_playervideo', lang),
             getString('save', 'moodle'),
         ]);
-        const confirmed = await new Promise((resolve) => {
+        const confirmed = await new Promise((resolve, reject) => {
             ModalSaveCancel.create({title, body, removeOnClose: true}).then((modal) => {
                 modal.setSaveButtonText(savestr);
                 modal.getRoot().on(ModalEvents.save, () => resolve(true));
-                modal.getRoot().on(ModalEvents.cancel, () => resolve(false));
+                // Every way of closing fires "hidden" (the X and Escape never fire "cancel"). Saving
+                // fires it too, but only after the promise has already resolved to true.
+                modal.getRoot().on(ModalEvents.hidden, () => resolve(false));
                 modal.show();
                 return null;
-            }).catch(showError);
+            }).catch(reject);
         });
         if (!confirmed) {
-            return;
+            return false;
         }
     }
 
     await call('mod_playervideo_save_caption', {playervideoid, lang, content});
+    return true;
 };
 
 /**
