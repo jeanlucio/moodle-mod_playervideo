@@ -1,4 +1,4 @@
-# 🔐 Segurança e Conformidade
+# 🔐 Segurança e Privacidade
 
 * Controle de acesso baseado em capability: `mod/playervideo:view`, `mod/playervideo:attempt`,
   `mod/playervideo:manage`, `mod/playervideo:reviewresponses` e `mod/playervideo:viewreports`

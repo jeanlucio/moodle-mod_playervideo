@@ -1,4 +1,4 @@
-# 🔐 Security & Compliance
+# 🔐 Security & Privacy
 
 * Capability-based access control: `mod/playervideo:view`, `mod/playervideo:attempt`,
   `mod/playervideo:manage`, `mod/playervideo:reviewresponses` and
